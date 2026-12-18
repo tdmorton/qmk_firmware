@@ -31,7 +31,7 @@ uint32_t anim_sleep = 0;
 uint8_t current_idle_frame = 0;
 uint8_t current_tap_frame = 0;
 
-static long int oled_timeout = 600000; // 10 minutes
+static long int oled_timeout = 60000; // 1 minutes
 
 //
 // Rotate OLED display
@@ -45,7 +45,7 @@ oled_rotation_t oled_init_user(oled_rotation_t rotation) {
 // Render left OLED display
 //
 static void render_status(void) {
-    
+
     // WPM
     oled_write_P(PSTR("      "), false);
     oled_write_P(PSTR("    "), false);
