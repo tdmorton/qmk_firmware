@@ -16,6 +16,8 @@ You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.
 */
 
+#include "luna.h"
+
 // OLED setup
 #define IDLE_FRAMES 5
 #define IDLE_SPEED 30
@@ -44,6 +46,7 @@ oled_rotation_t oled_init_user(oled_rotation_t rotation) {
 //
 // Render left OLED display
 //
+/*
 static void render_status(void) {
 
     // WPM
@@ -71,7 +74,7 @@ static void render_status(void) {
             break;
     }
 
-}
+}*/
 
 //
 // Render right OLED display animation
@@ -185,7 +188,8 @@ static void render_anim(void) {
 bool oled_task_user(void) {
     if (is_keyboard_master()) {
         // Left side
-        render_status();
+        //render_status();
+        render_luna(0,0);
     } else {
         // Right side
         render_anim();
